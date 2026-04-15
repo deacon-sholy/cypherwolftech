@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CipherWolfTech – Crypto Recovery & Cybersecurity</title>
+<link\ href="https://fonts\.googleapis\.com/css2\?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"\ rel="stylesheet">\n<link\ rel="icon"\ type="image/png"\ href="img/logo\.png">\n<link\ rel="shortcut\ icon"\ type="image/png"\ href="img/logo\.png">
+<style>
+:root { --bg:#050c12; --bg2:#070f18; --panel:#0a1520; --accent:#00e5ff; --accent2:#ff6b00; --text:#c8d8e8; --muted:#5a7a90; --white:#eef4fa; --glow:0 0 20px rgba(0,229,255,0.4); }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(5,12,18,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,229,255,0.15);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.2rem;color:var(--white);display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo span{color:var(--accent);}
+.logo-img{height:38px;width:auto;display:block;filter:drop-shadow(0 0 5px var(--accent));animation:pulse 3s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px rgba(0,229,255,0.3)}50%{box-shadow:0 0 25px rgba(0,229,255,0.7)}}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;font-size:0.95rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width 0.3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{background:transparent;border:1.5px solid var(--accent);color:var(--accent);padding:8px 22px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);text-decoration:none;}
+.nav-cta:hover{background:var(--accent);color:var(--bg);box-shadow:var(--glow);}
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:rgba(0,229,255,0.08);border:1.5px solid rgba(0,229,255,0.3);cursor:pointer;padding:8px;z-index:200;transition:background 0.2s;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--accent);transition:all 0.3s;transform-origin:center;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.dropdown-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(5,12,18,0.98);backdrop-filter:blur(16px);border-bottom:2px solid var(--accent);z-index:99;transform:translateY(-10px);opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none;}
+.dropdown-menu.open{opacity:1;transform:translateY(0);pointer-events:all;}
+.dropdown-menu ul{list-style:none;padding:8px 0;border-bottom:1px solid rgba(0,229,255,0.1);}
+.dropdown-menu ul li a{display:flex;align-items:center;padding:16px 28px;color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-left:3px solid transparent;transition:all 0.2s;}
+.dropdown-menu ul li a:hover,.dropdown-menu ul li a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(0,229,255,0.05);padding-left:36px;}
+.dropdown-cta{display:block;margin:20px 28px 24px;padding:14px 24px;background:var(--accent);color:var(--bg)!important;text-align:center;text-decoration:none;font-family:'Orbitron',monospace;font-weight:900;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background 0.2s;}
+.dropdown-cta:hover{background:#00c8e0;}
+@media(max-width:768px){.hamburger{display:flex;}.desktop-only{display:none!important;}.dropdown-menu{display:block;}nav .nav-links{display:none;}}
+@media(min-width:769px){.hamburger{display:none;}.dropdown-menu{display:none!important;}.desktop-only{display:inline-block;}}
+/* SECTIONS */
+section{position:relative;z-index:1;padding:90px 5%;}
+.section-tag{font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-tag::before{content:'';display:inline-block;width:28px;height:2px;background:var(--accent);}
+h2{font-family:'Orbitron',monospace;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white);margin-bottom:16px;font-weight:700;}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:560px;margin-bottom:52px;}
+/* HERO */
+.hero{position:relative;z-index:1;min-height:92vh;display:flex;align-items:center;padding:80px 5% 60px;overflow:hidden;}
+.hero-bg{position:absolute;top:0;right:0;width:55%;height:100%;background:radial-gradient(ellipse at 70% 40%,rgba(0,229,255,0.07) 0%,transparent 65%),radial-gradient(ellipse at 90% 80%,rgba(255,107,0,0.05) 0%,transparent 50%);z-index:0;}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,229,255,0.3);padding:6px 16px;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;background:rgba(0,229,255,0.05);}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+h1{font-family:'Orbitron',monospace;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:20px;}
+h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px rgba(0,229,255,0.5);}
+.hero p{font-size:1.15rem;color:var(--text);max-width:520px;margin-bottom:36px;}
+.btn-group{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:var(--bg);padding:14px 34px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all 0.3s;text-decoration:none;display:inline-block;box-shadow:0 4px 20px rgba(0,229,255,0.3);}
+.btn-primary:hover{background:#00c8e0;box-shadow:0 4px 30px rgba(0,229,255,0.6);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--white);padding:14px 34px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;border:1.5px solid rgba(255,255,255,0.2);cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:32px;border-top:1px solid rgba(0,229,255,0.1);}
+.stat-num{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--accent);}
+.stat-label{font-size:0.85rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+/* SERVICES PREVIEW */
+#services-preview{background:var(--bg2);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.service-card{background:var(--panel);border:1px solid rgba(0,229,255,0.1);padding:32px 28px;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;cursor:pointer;text-decoration:none;display:block;color:inherit;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.4s;}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,0.35);box-shadow:0 8px 30px rgba(0,229,255,0.1);}
+.service-card:hover::before{height:100%;}
+.service-icon{width:48px;height:48px;margin-bottom:20px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.service-card h3{font-family:'Orbitron',monospace;font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:10px;}
+.service-card p{color:var(--muted);font-size:0.95rem;line-height:1.6;}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-visual{position:relative;height:340px;border:1px solid rgba(0,229,255,0.15);background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.about-visual::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(0,229,255,0.1);animation:spin 20s linear infinite;}
+.about-visual::after{content:'';}
+.about-logo{position:relative;z-index:2;height:140px;width:auto;filter:drop-shadow(0 0 20px rgba(0,229,255,0.5));}
+@keyframes spin{from{transform:rotate(0deg) scale(1.5)}to{transform:rotate(360deg) scale(1.5)}}
+.about-text p{color:var(--text);margin-bottom:16px;}
+.trust-list{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:10px;}
+.trust-list li{display:flex;align-items:center;gap:12px;color:var(--text);font-size:0.95rem;}
+.trust-list li::before{content:'✓';color:var(--accent);font-weight:900;font-size:0.9rem;background:rgba(0,229,255,0.1);width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+/* HOW IT WORKS */
+.steps{display:flex;flex-direction:column;gap:0;max-width:760px;}
+.step{display:flex;gap:28px;align-items:flex-start;padding:28px 0;border-bottom:1px solid rgba(0,229,255,0.08);}
+.step:last-child{border-bottom:none;}
+.step-num{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;color:rgba(0,229,255,0.15);min-width:56px;line-height:1;transition:color 0.3s;}
+.step:hover .step-num{color:var(--accent);}
+.step h3{font-family:'Orbitron',monospace;font-size:1rem;color:var(--white);margin-bottom:8px;}
+.step p{color:var(--muted);font-size:0.95rem;}
+/* FOOTER */
+footer{position:relative;z-index:1;background:#030910;border-top:1px solid rgba(0,229,255,0.1);padding:50px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+.footer-brand .logo{margin-bottom:14px;}
+.footer-brand p{color:var(--muted);font-size:0.9rem;line-height:1.7;max-width:300px;}
+.footer-col h4{font-family:'Orbitron',monospace;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{color:var(--muted);text-decoration:none;font-size:0.95rem;transition:color 0.2s;}
+.footer-col ul a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(0,229,255,0.07);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{color:var(--muted);font-size:0.85rem;}
+.social-label{font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:600;}
+.social-icons{display:flex;gap:12px;margin-top:20px;}
+.social-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid rgba(0,229,255,0.2);text-decoration:none;transition:all 0.3s;position:relative;overflow:hidden;}
+.social-icon::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s;}
+.social-icon.whatsapp::before{background:rgba(37,211,102,0.15);}
+.social-icon.telegram::before{background:rgba(0,136,204,0.15);}
+.social-icon:hover{transform:translateY(-3px);}
+.social-icon.whatsapp:hover{border-color:#25d366;box-shadow:0 4px 16px rgba(37,211,102,0.3);}
+.social-icon.telegram:hover{border-color:#0088cc;box-shadow:0 4px 16px rgba(0,136,204,0.3);}
+.social-icon:hover::before{opacity:1;}
+.social-icon svg{width:22px;height:22px;position:relative;z-index:1;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.hero-stats{flex-wrap:wrap;gap:24px;}.about-visual{height:220px;}}
+@media(max-width: 480px) {
+    section {
+        padding: 60px 5%; /* Reduce vertical padding for smaller screens */
+    }
+    .page-hero {
+        padding: 60px 5% 40px; /* Adjust hero padding */
+    }
+    .hero-stats {
+        flex-direction: column; /* Ensure stats stack on very small screens */
+        gap: 20px;
+        margin-top: 40px;
+    }
+    .btn-group {
+        flex-direction: column; /* Stack buttons on very small screens */
+        gap: 10px;
+    }
+    .btn-primary, .btn-outline {
+        width: 100%; /* Make buttons full width */
+        text-align: center;
+    }
+    .social-icons {
+        justify-content: center; /* Center social icons */
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo"><img src="img/logo.png" alt="Logo" class="logo-img">CipherWolfTech</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta desktop-only">Get In Touch</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="dropdown-menu" id="dropdownMenu">
+  <ul>
+    <li><a href="index.html" class="active" onclick="closeMenu()">Home</a></li>
+    <li><a href="about.html" onclick="closeMenu()">About</a></li>
+    <li><a href="services.html" onclick="closeMenu()">Services</a></li>
+    <li><a href="reviews.html" onclick="closeMenu()">Reviews</a></li>
+    <li><a href="contact.html" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="dropdown-cta" onclick="closeMenu()">Get In Touch</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Recovery Specialists</div>
+    <h1>Recover Your <em>Stolen Crypto</em> & Secure Your Digital Life</h1>
+    <p>CipherWolfTech is a professional cybersecurity and digital asset recovery team. We help victims of crypto scams, account hacks, and online fraud reclaim what's theirs.</p>
+    <div class="btn-group">
+      <a href="contact.html" class="btn-primary">Start Recovery</a>
+      <a href="services.html" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">$12M+</div><div class="stat-label">Assets Recovered</div></div>
+      <div><div class="stat-num">2,400+</div><div class="stat-label">Cases Resolved</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section id="services-preview">
+  <div class="section-tag">What We Do</div>
+  <h2>Our Services</h2>
+  <p class="section-sub">Comprehensive digital recovery and cybersecurity solutions tailored to your situation.</p>
+  <div class="services-grid">
+    <a href="services.html" class="service-card"><div class="service-icon">₿</div><h3>Crypto Scam Recovery</h3><p>Trace and recover stolen Bitcoin, Ethereum, USDT, and other digital assets from scammers.</p></a>
+    <a href="services.html" class="service-card"><div class="service-icon">🔍</div><h3>Online Scam Investigation</h3><p>Deep-dive investigations into investment fraud, romance scams, rug pulls, and Ponzi schemes.</p></a>
+    <a href="services.html" class="service-card"><div class="service-icon">📱</div><h3>Social Media Recovery</h3><p>Restore access to hacked Instagram, Facebook, Twitter/X, TikTok, and other profiles.</p></a>
+    <a href="services.html" class="service-card"><div class="service-icon">✉️</div><h3>Email Account Recovery</h3><p>Reclaim locked or compromised Gmail, Outlook, Yahoo, and business email accounts.</p></a>
+    <a href="services.html" class="service-card"><div class="service-icon">🔒</div><h3>Phone & Device Security</h3><p>Detect spyware, secure devices, and protect against SIM-swapping and mobile threats.</p></a>
+    <a href="services.html" class="service-card"><div class="service-icon">🛡️</div><h3>Cybersecurity Protection</h3><p>Proactive audits, vulnerability assessments, and security hardening for all users.</p></a>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="services.html" class="btn-outline">View All Services →</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--bg);">
+  <div class="section-tag">The Process</div>
+  <h2>How It Works</h2>
+  <p class="section-sub">A clear, transparent process from your first contact to successful recovery.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div><h3>Free Consultation</h3><p>Reach out via our contact form or WhatsApp. Tell us what happened — no judgment, full confidentiality. We assess your case for free.</p></div></div>
+    <div class="step"><div class="step-num">02</div><div><h3>Case Analysis & Strategy</h3><p>Our specialists analyze transaction records, communications, and digital footprints to build a recovery roadmap tailored to your case.</p></div></div>
+    <div class="step"><div class="step-num">03</div><div><h3>Active Recovery Operation</h3><p>We deploy blockchain forensics, legal channels, and technical tools to trace assets and execute the recovery strategy.</p></div></div>
+    <div class="step"><div class="step-num">04</div><div><h3>Recovery & Secured Handover</h3><p>Recovered assets and accounts are returned securely. We provide a post-recovery security brief to protect you going forward.</p></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg2);">
+  <div class="section-tag">Who We Are</div>
+  <div class="about-grid">
+    <div class="about-visual"><img src="img/logo.png" alt="CipherWolfTech logo" class="about-logo"></div>
+    <div class="about-text">
+      <h2>A Team You Can Trust With Your Most Sensitive Recovery</h2>
+      <p>CipherWolfTech was founded by cybersecurity veterans and blockchain forensics experts who saw firsthand how victims of digital fraud were left with little recourse.</p>
+      <p>We combine cutting-edge technology with deep investigative expertise to pursue every recovery case with precision and discretion.</p>
+      <ul class="trust-list">
+        <li>100% Confidential — Your case stays private</li>
+        <li>No Recovery, No Full Fee — Results-based pricing</li>
+        <li>24/7 Support — We're available when you need us</li>
+        <li>Verified Specialists — Certified cybersecurity professionals</li>
+        <li>Global Reach — Cases handled worldwide</li>
+      </ul>
+      <div style="margin-top:32px;"><a href="reviews.html" class="btn-primary">Read Client Reviews</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:14px;"><img src="img/logo.png" alt="Logo" class="logo-img">CipherWolfTech
+      </a>
+      <p>Professional crypto recovery and cybersecurity services. We fight for victims of digital fraud worldwide.</p>
+      <div style="margin-top:24px;">
+        <div class="social-label">Contact Us Directly</div>
+        <div class="social-icons">
+          <a href="https://wa.me/18622450646" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="#25d366"/></svg>
+          </a>
+          <a href="https://t.me/cipherwolftech_support" target="_blank" class="social-icon telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="#0088cc"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Crypto Recovery</a></li>
+        <li><a href="services.html">Account Recovery</a></li>
+        <li><a href="services.html">Scam Investigation</a></li>
+        <li><a href="services.html">Cybersecurity</a></li>
+        <li><a href="services.html">WhatsApp Spy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CipherWolfTech. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){const m=document.getElementById('dropdownMenu'),b=document.getElementById('hamburger');m.classList.toggle('open');b.classList.toggle('open');}
+function closeMenu(){document.getElementById('dropdownMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');}
+document.addEventListener('click',function(e){const m=document.getElementById('dropdownMenu'),b=document.getElementById('hamburger');if(!m.contains(e.target)&&!b.contains(e.target))closeMenu();});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:0.1});
+document.querySelectorAll('.service-card,.step').forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition=`opacity 0.5s ease ${i*0.07}s,transform 0.5s ease ${i*0.07}s`;observer.observe(el);});
+</script>
+</body>
+</html>
+
+
+
